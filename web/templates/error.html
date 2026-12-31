@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · CryptoLab{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <p class="eyebrow">Error {{ code }}</p>
+    <h1>{{ title }}</h1>
+    <p class="lead">Something went wrong. Return to the home page or open a laboratory.</p>
+    <p class="btn-row"><a class="btn btn--primary" href="{{ url_for('home') }}">Home</a>
+      <a class="btn" href="{{ url_for('mathematics') }}">Mathematics</a>
+      <a class="btn" href="{{ url_for('cryptography') }}">Cryptography</a></p>
+  </div>
+</section>
+{% endblock %}

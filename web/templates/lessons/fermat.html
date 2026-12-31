@@ -1,0 +1,13 @@
+<details class="acc" open><summary>Statement <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p><strong>Fermat's little theorem.</strong> If p is a prime number and p does not divide a, then <strong>a<sup>p−1</sup> ≡ 1 (mod p)</strong>. Equivalently, for every integer a: a<sup>p</sup> ≡ a (mod p).</p>
+<p class="hint">Not to be confused with Fermat's Last Theorem.</p></div></details>
+<details class="acc"><summary>The conditions matter <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<ul><li><strong>p must be prime:</strong> for p = 15, a = 2 we get 2¹⁴ ≡ 4 (mod 15), not 1.</li>
+<li><strong>p must not divide a:</strong> for p = 7, a = 14, a⁶ ≡ 0 (mod 7). Only the form a<sup>p</sup> ≡ a still holds.</li>
+<li><strong>The converse is false:</strong> 341 = 11·31 satisfies 2³⁴⁰ ≡ 1 (mod 341), a <em>Fermat pseudoprime</em> to base 2. Passing the test does not prove that a number is prime.</li></ul></div></details>
+<details class="acc"><summary>Idea of the proof <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>If p ∤ a, the numbers a, 2a, …, (p−1)a are distinct modulo p, so they are 1, 2, …, p−1 in some order. Multiplying them: a<sup>p−1</sup>·(p−1)! ≡ (p−1)! (mod p). Since (p−1)! is coprime with p, it has an inverse modulo p and can be cancelled, leaving a<sup>p−1</sup> ≡ 1.</p></div></details>
+<details class="acc"><summary>Computing powers efficiently <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>a<sup>p−1</sup> is never computed in full. <strong>Square-and-multiply</strong> writes the exponent in binary and reduces modulo p at every step; the table shown by the tool lists each squaring and multiplication.</p></div></details>
+<details class="acc"><summary>Link with RSA <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>Fermat is the special case n = p of Euler's theorem (see Euler's totient), which is the reason RSA decryption works.</p></div></details>

@@ -1,0 +1,19 @@
+<details class="acc" open><summary>Overview <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>Diffie–Hellman (1976) lets two people agree on a secret number over a public channel. It is a <strong>key-exchange protocol, not an encryption algorithm</strong>: it produces a shared secret that can later be used as a key.</p></div></details>
+<details class="acc"><summary>The protocol <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<pre class="formula">public:    a prime p and a generator g
+Alice:     private a,   public A = gᵃ mod p
+Bob:       private b,   public B = gᵇ mod p
+exchange:  Alice → Bob: A      Bob → Alice: B
+Alice:     S = Bᵃ mod p        Bob:  S = Aᵇ mod p</pre>
+<p>Example: p = 23, g = 5, a = 6, b = 15 give A = 8, B = 19, and both compute S = 2.</p></div></details>
+<details class="acc"><summary>Why both secrets are equal <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>Bᵃ = (gᵇ)ᵃ = g<sup>ab</sup> = (gᵃ)ᵇ = Aᵇ (mod p). The exponents multiply, and a·b = b·a. The tool cross-checks by computing g<sup>ab</sup> mod p directly.</p></div></details>
+<details class="acc"><summary>Public information, private information <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>Only p, g, A and B are public. An eavesdropper who sees them must solve the <strong>discrete logarithm problem</strong> (find a from gᵃ mod p) to learn the secret, believed infeasible for large p. With the small primes used here it is trivial.</p></div></details>
+<details class="acc"><summary>Choosing g: primitive roots <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>g is a <strong>primitive root</strong> modulo p if its powers produce every residue 1…p−1 (its order is p − 1). Otherwise A and B live in a smaller set and the secret is easier to guess: the tool warns you and shows the order of g.</p></div></details>
+<details class="acc"><summary>Limitations and security <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<ul><li><strong>No authentication:</strong> a man-in-the-middle can run one exchange with Alice and another with Bob. Real protocols authenticate the public values.</li>
+<li><strong>No encryption:</strong> only a shared secret is produced.</li>
+<li><strong>Small parameters are insecure</strong>; real systems use primes of 2048 bits or more.</li></ul></div></details>

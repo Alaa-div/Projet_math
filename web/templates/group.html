@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ group_titles[group] }} · CryptoLab{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    {% if group == 'mathematics' %}
+    <p class="eyebrow">Part I</p>
+    <h1>Mathematics Laboratory</h1>
+    <p class="lead">Nine modules of arithmetic and number theory. Each one takes your values, shows the calculation step by step and verifies the result.</p>
+    <div class="grid-3">
+      {% for m in modules %}
+      <a class="card card--link" href="{{ url_for('math_module', slug=m.slug) }}">
+        <span class="card__num">{{ m.number }}</span>
+        <h3>{{ m.title }}</h3>
+        <p class="french">{{ m.french }}</p>
+        <p class="muted">{{ m.summary }}</p>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="eyebrow">Part II</p>
+    <h1>Cryptography Laboratory</h1>
+    <p class="lead">RSA and Diffie–Hellman, built step by step from the tools of the Mathematics Laboratory.</p>
+    <div class="grid-2">
+      <a class="card card--link card--crypto" href="{{ url_for('crypto_module', page='rsa') }}">
+        <span class="card__num">1</span><h3>RSA</h3>
+        <p class="french">Chiffrement à clé publique</p>
+        <p class="muted">Choose p and q, derive n, φ(n), e and d, then encrypt and decrypt integers and verify the round trip.</p>
+        <p class="formula-inline">n = p·q &nbsp; φ(n) = (p−1)(q−1) &nbsp; C = Mᵉ mod n</p>
+      </a>
+      <a class="card card--link card--crypto" href="{{ url_for('crypto_module', page='diffie-hellman') }}">
+        <span class="card__num">2</span><h3>Diffie–Hellman</h3>
+        <p class="french">Échange de clés</p>
+        <p class="muted">Simulate Alice and Bob agreeing on a shared secret over a public channel, with public and private values clearly separated.</p>
+        <p class="formula-inline">A = gᵃ mod p &nbsp; B = gᵇ mod p &nbsp; S = Bᵃ = Aᵇ mod p</p>
+      </a>
+    </div>
+    <p class="notice"><svg class="icon"><use href="#i-alert"/></svg> Both laboratories are educational simulations on small numbers: they are not secure and must never protect real data.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

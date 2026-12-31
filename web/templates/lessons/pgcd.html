@@ -1,0 +1,12 @@
+<details class="acc" open><summary>Definition <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>The <strong>PGCD</strong> (plus grand commun diviseur) of two integers a and b is the greatest positive integer that divides both. Two numbers are <strong>coprime</strong> (premiers entre eux) when PGCD(a, b) = 1.</p>
+<p>Conventions: PGCD(a, b) = PGCD(|a|, |b|), PGCD(a, 0) = |a|, and PGCD(0, 0) is conventionally 0.</p></div></details>
+<details class="acc"><summary>Two ways to compute it <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p><strong>Euclid's algorithm</strong> repeats Euclidean divisions; the last non-zero remainder is the PGCD. It is fast even for huge numbers because it never needs to factor.</p>
+<p><strong>Prime factorization</strong> takes each common prime with its smaller exponent. For 252 = 2²·3²·7 and 105 = 3·5·7, the common part is 3·7, so PGCD(252, 105) = 21. Factoring becomes impractical for large numbers, which is why Euclid's algorithm matters.</p></div></details>
+<details class="acc"><summary>Useful properties <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<ul><li>PGCD(a, b) = PGCD(b, a) and PGCD(ka, kb) = k·PGCD(a, b) for k &gt; 0.</li>
+<li>Every common divisor of a and b divides PGCD(a, b).</li>
+<li>If g = PGCD(a, b), then PGCD(a/g, b/g) = 1: the tool checks this for you.</li></ul></div></details>
+<details class="acc"><summary>Where it appears in cryptography <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>RSA requires PGCD(e, φ(n)) = 1: otherwise e has no inverse modulo φ(n) and no private key exists.</p></div></details>

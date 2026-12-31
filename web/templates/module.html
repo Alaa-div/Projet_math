@@ -1,0 +1,57 @@
+{% extends "lab_layout.html" %}
+{% block title %}{{ module.title }} · Mathematics · CryptoLab{% endblock %}
+{% block side %}{{ sidebar('mathematics', module.slug) }}{% endblock %}
+{% block lab %}
+<header class="page-head">
+  <p class="crumbs"><a href="{{ url_for('mathematics') }}">Mathematics Laboratory</a> / {{ module.number }}</p>
+  <h1>{{ module.title }}</h1>
+  <p class="french">{{ module.french }}</p>
+  <p class="lead">{{ module.summary }}</p>
+</header>
+
+<section class="panel" aria-labelledby="inputs-title">
+  <h2 class="panel__title" id="inputs-title">Your values</h2>
+  <form id="module-form" novalidate>
+    <div class="fields">
+      {% for f in module.fields %}
+      <div class="field">
+        <label for="f-{{ f.name }}">{{ f.label }}{% if f.optional %} <span class="hint">optional</span>{% endif %}</label>
+        <input class="input mono" id="f-{{ f.name }}" name="{{ f.name }}" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="{{ f.placeholder }}">
+      </div>
+      {% endfor %}
+    </div>
+    <div class="btn-row">
+      <button class="btn btn--primary" type="submit" id="run-btn"><svg class="icon"><use href="#i-play"/></svg> Calculate</button>
+      <button class="btn" type="button" id="reset-btn"><svg class="icon"><use href="#i-reset"/></svg> Reset</button>
+      {% if module.examples %}
+      <label class="example-pick"><span class="hint">Examples</span>
+        <select class="input" id="example-select" aria-label="Load an example">
+          <option value="">Choose an example…</option>
+          {% for label, _ in module.examples %}<option value="{{ loop.index0 }}">{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      {% endif %}
+    </div>
+  </form>
+  <div class="alert alert--error" id="error" role="alert" hidden></div>
+</section>
+
+<section id="results" class="results" aria-live="polite" hidden></section>
+
+<section class="lesson" aria-labelledby="lesson-title">
+  <h2 id="lesson-title"><svg class="icon"><use href="#i-book"/></svg> Theory</h2>
+  {% include "lessons/" ~ module.slug ~ ".html" %}
+</section>
+
+<nav class="pager" aria-label="Module navigation">
+  {% set idx = math_modules.index(module) %}
+  {% if idx > 0 %}<a href="{{ url_for('math_module', slug=math_modules[idx-1].slug) }}">← {{ math_modules[idx-1].title }}</a>{% else %}<span></span>{% endif %}
+  {% if idx < math_modules|length - 1 %}<a href="{{ url_for('math_module', slug=math_modules[idx+1].slug) }}">{{ math_modules[idx+1].title }} →</a>
+  {% else %}<a href="{{ url_for('crypto_module', page='rsa') }}">Cryptography: RSA →</a>{% endif %}
+</nav>
+<script type="application/json" id="module-config">{{ config|tojson }}</script>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
+<script src="{{ url_for('static', filename='js/module.js') }}"></script>
+{% endblock %}

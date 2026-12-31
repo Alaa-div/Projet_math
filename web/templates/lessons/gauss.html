@@ -1,0 +1,9 @@
+<details class="acc" open><summary>Statement <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p><strong>Gauss's theorem (lemme de Gauss).</strong> If a divides b·c and PGCD(a, b) = 1, then a divides c.</p>
+<p class="hint">Interpretation used in CryptoLab: in the arithmetic course sequence PGCD, Euclid, Bézout, <em>Gauss</em>, Diophantine equations, "Gauss" is this theorem (it is what proves the general solution of ax + by = c). This module does not implement Gaussian elimination on matrices.</p></div></details>
+<details class="acc"><summary>Proof <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>Since PGCD(a, b) = 1, Bézout gives integers x, y with a·x + b·y = 1. Multiplying by c: <strong>c = a·c·x + b·c·y</strong>. The first term is a multiple of a. Since a divides b·c, so does the second term. Hence a divides their sum, c.</p></div></details>
+<details class="acc"><summary>Why PGCD(a, b) = 1 is necessary <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>6 divides 4×3 = 12 but 6 does not divide 3. Here PGCD(6, 4) = 2 ≠ 1, so the theorem does not apply. The module reports such cases as counterexamples.</p></div></details>
+<details class="acc"><summary>Where it appears <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>In the Diophantine equation: from a'(x − x₀) = −b'(y − y₀) with a', b' coprime, Gauss gives a' | (y − y₀), which yields the whole family of solutions.</p></div></details>

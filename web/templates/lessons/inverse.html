@@ -1,0 +1,10 @@
+<details class="acc" open><summary>Definition and existence <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>An <strong>inverse of a modulo n</strong> is an integer x with <strong>a·x ≡ 1 (mod n)</strong>. It exists <strong>if and only if PGCD(a, n) = 1</strong>.</p>
+<p>If a·x − n·k = 1, any common divisor of a and n divides 1. Conversely, if PGCD(a, n) = 1, Bézout gives a·u + n·v = 1, so a·u ≡ 1 (mod n).</p></div></details>
+<details class="acc"><summary>Method <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<ol><li>Reduce a modulo n.</li><li>Run the extended Euclidean algorithm on (a, n) to get a·u + n·v = PGCD(a, n).</li>
+<li>If the PGCD is not 1, there is no inverse. Otherwise x = u mod n, a positive representative in 0…n−1.</li>
+<li>Verify: a·x mod n = 1.</li></ol>
+<p>Example: 3 modulo 7. 3×5 = 15 = 2×7 + 1, so the inverse is 5. For RSA: 17 modulo 3120 gives 2753, since 17×2753 = 46801 = 15×3120 + 1.</p></div></details>
+<details class="acc"><summary>Where it appears <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>RSA's private exponent is <strong>d = e⁻¹ mod φ(n)</strong>. That is why e must be coprime with φ(n).</p></div></details>

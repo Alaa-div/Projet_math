@@ -1,0 +1,21 @@
+<details class="acc" open><summary>Overview <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>RSA (Rivest–Shamir–Adleman, 1977) is a public-key system: anyone can encrypt with the public key (e, n), but only the holder of the private key (d, n) can decrypt. Its security rests on the difficulty of factoring n = p·q when p and q are large.</p></div></details>
+<details class="acc"><summary>Key generation <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<pre class="formula">1. choose two distinct primes p and q
+2. n = p × q
+3. φ(n) = (p − 1)(q − 1)
+4. choose e with 1 &lt; e &lt; φ(n) and PGCD(e, φ(n)) = 1
+5. d = e⁻¹ mod φ(n)          (modular inverse)
+public key (e, n)     private key (d, n)</pre>
+<p>Each step uses a tool of Part I: primes, φ(n), the PGCD, and the extended Euclidean algorithm.</p></div></details>
+<details class="acc"><summary>Encryption and decryption <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<pre class="formula">C = Mᵉ mod n          (0 ≤ M &lt; n)
+M = Cᵈ mod n</pre>
+<p>Both use square-and-multiply, so the huge powers are never built. Example: p = 61, q = 53, e = 17 give n = 3233, φ(n) = 3120, d = 2753. For M = 65: C = 65¹⁷ mod 3233 = 2790, and 2790²⁷⁵³ mod 3233 = 65.</p></div></details>
+<details class="acc"><summary>Why decryption works <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>Since e·d ≡ 1 (mod φ(n)), e·d = 1 + k·φ(n). For M coprime with n, Euler's theorem gives M<sup>φ(n)</sup> ≡ 1 (mod n), so (M<sup>e</sup>)<sup>d</sup> = M·(M<sup>φ(n)</sup>)<sup>k</sup> ≡ M. (The result also holds when M shares a factor with n, because n is a product of two distinct primes.)</p></div></details>
+<details class="acc"><summary>Limitations and security <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<ul><li>The message is an <strong>integer smaller than n</strong>. Longer data must be split into blocks.</li>
+<li><strong>Tiny keys are insecure:</strong> n of a few dozen bits can be factored instantly. Real RSA uses 2048 bits or more.</li>
+<li>This is <strong>textbook RSA</strong>: deterministic and without padding (real systems use OAEP). It must never protect real data.</li>
+<li>Primes are tested exactly by trial division up to 10¹², then by Miller–Rabin (deterministic below 3.3×10²⁴).</li></ul></div></details>

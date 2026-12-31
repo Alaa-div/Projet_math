@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% macro sidebar(group, current) %}
+<aside class="side" aria-label="{{ group_titles[group] }}">
+  <p class="side__title"><a href="{{ url_for(group) }}">{{ group_titles[group] }}</a></p>
+  <ol class="side__list">
+    {% if group == 'mathematics' %}
+      {% for m in math_modules %}
+      <li><a href="{{ url_for('math_module', slug=m.slug) }}" {% if current == m.slug %}class="is-active" aria-current="page"{% endif %}><span>{{ m.number }}</span>{{ m.title }}</a></li>
+      {% endfor %}
+    {% else %}
+      <li><a href="{{ url_for('crypto_module', page='rsa') }}" {% if current == 'rsa' %}class="is-active" aria-current="page"{% endif %}><span>1</span>RSA</a></li>
+      <li><a href="{{ url_for('crypto_module', page='diffie-hellman') }}" {% if current == 'diffie-hellman' %}class="is-active" aria-current="page"{% endif %}><span>2</span>Diffie–Hellman</a></li>
+    {% endif %}
+  </ol>
+</aside>
+{% endmacro %}
+{% block content %}
+<div class="container lab">
+  {% block side %}{% endblock %}
+  <div class="lab__main">{% block lab %}{% endblock %}</div>
+</div>
+{% endblock %}

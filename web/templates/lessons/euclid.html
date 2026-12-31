@@ -1,0 +1,14 @@
+<details class="acc" open><summary>The principle <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>If a = b·q + r with 0 ≤ r &lt; b, then <strong>PGCD(a, b) = PGCD(b, r)</strong>.</p>
+<p>Proof: a common divisor of a and b divides r = a − b·q; a common divisor of b and r divides a = b·q + r. Both pairs have the same common divisors, hence the same greatest one.</p></div></details>
+<details class="acc"><summary>The algorithm and why it stops <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<pre class="formula">a = b × q₁ + r₁      (0 ≤ r₁ &lt; b)
+b = r₁ × q₂ + r₂     (0 ≤ r₂ &lt; r₁)
+r₁ = r₂ × q₃ + r₃    …  until a remainder is 0</pre>
+<p>The remainders strictly decrease and are non-negative integers, so one of them is eventually 0. The last non-zero remainder is the PGCD, because PGCD(x, 0) = x.</p></div></details>
+<details class="acc"><summary>Example: PGCD(252, 105) <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<pre class="formula">252 = 105 × 2 + 42
+105 = 42 × 2 + 21
+42  = 21 × 2 + 0     →  PGCD = 21</pre></div></details>
+<details class="acc"><summary>Efficiency <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>The number of divisions grows only with the number of digits (Lamé's theorem). The slowest inputs are consecutive Fibonacci numbers such as 987 and 610, where every quotient is 1: try them in the examples.</p></div></details>

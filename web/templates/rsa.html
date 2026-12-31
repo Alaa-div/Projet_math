@@ -1,0 +1,99 @@
+{% extends "lab_layout.html" %}
+{% block title %}RSA · Cryptography · CryptoLab{% endblock %}
+{% block side %}{{ sidebar('cryptography', 'rsa') }}{% endblock %}
+{% block lab %}
+<header class="page-head">
+  <p class="crumbs"><a href="{{ url_for('cryptography') }}">Cryptography Laboratory</a> / 1</p>
+  <h1>RSA</h1>
+  <p class="french">Chiffrement à clé publique</p>
+  <p class="lead">Follow the whole workflow: from two primes to the keys, then encrypt an integer, decrypt it and verify that the original is recovered.</p>
+</header>
+
+<p class="notice"><svg class="icon"><use href="#i-alert"/></svg> Educational RSA: small numbers, integer messages, no padding. It must never be used to protect sensitive data.</p>
+
+<ol class="flow" id="rsa-flow" aria-label="RSA workflow">
+  <li data-step="1"><b>p, q</b><small>two primes</small></li>
+  <li data-step="2"><b>n</b><small>n = p × q</small></li>
+  <li data-step="3"><b>φ(n)</b><small>(p−1)(q−1)</small></li>
+  <li data-step="4"><b>e</b><small>PGCD(e, φ) = 1</small></li>
+  <li data-step="5"><b>d</b><small>e⁻¹ mod φ(n)</small></li>
+  <li data-step="6"><b>Keys</b><small>(e, n) · (d, n)</small></li>
+  <li data-step="7"><b>Encrypt</b><small>C = Mᵉ mod n</small></li>
+  <li data-step="8"><b>Decrypt</b><small>M = Cᵈ mod n</small></li>
+</ol>
+
+<section class="panel" aria-labelledby="keys-title">
+  <h2 class="panel__title" id="keys-title"><span class="badge-num">1</span> Key generation</h2>
+  <form id="keys-form" novalidate>
+    <div class="fields">
+      <div class="field"><label for="rsa-p">Prime p</label><input class="input mono" id="rsa-p" inputmode="numeric" autocomplete="off" placeholder="61"></div>
+      <div class="field"><label for="rsa-q">Prime q</label><input class="input mono" id="rsa-q" inputmode="numeric" autocomplete="off" placeholder="53"></div>
+      <div class="field"><label for="rsa-e">Public exponent e <span class="hint">optional</span></label><input class="input mono" id="rsa-e" inputmode="numeric" autocomplete="off" placeholder="auto"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn--primary" type="submit" id="keys-btn"><svg class="icon"><use href="#i-key"/></svg> Generate keys</button>
+      <button class="btn" type="button" id="suggest-btn"><svg class="icon"><use href="#i-dice"/></svg> Suggest primes</button>
+      <button class="btn" type="button" id="example-btn">Load example</button>
+      <button class="btn" type="button" id="reset-btn"><svg class="icon"><use href="#i-reset"/></svg> Reset</button>
+    </div>
+  </form>
+  <div class="alert alert--error" id="keys-error" role="alert" hidden></div>
+  <div id="keys-result" hidden>
+    <div class="keygrid">
+      <div class="keycard"><span>p</span><b id="key-p"></b></div>
+      <div class="keycard"><span>q</span><b id="key-q"></b></div>
+      <div class="keycard"><span>n = p × q</span><b id="key-n"></b></div>
+      <div class="keycard"><span>φ(n)</span><b id="key-phi"></b></div>
+      <div class="keycard"><span>e</span><b id="key-e"></b></div>
+      <div class="keycard"><span>d</span><b id="key-d"></b></div>
+      <div class="keycard keycard--public"><span>Public key (e, n)</span><b id="key-public"></b><em>can be shared</em></div>
+      <div class="keycard keycard--private"><span>Private key (d, n)</span><b id="key-private"></b><em>must stay secret</em></div>
+    </div>
+    <div id="keys-report"></div>
+  </div>
+</section>
+
+<div class="grid-2 grid-2--tight">
+  <section class="panel" aria-labelledby="enc-title">
+    <h2 class="panel__title" id="enc-title"><span class="badge-num">2</span> Encrypt a number</h2>
+    <form id="enc-form" novalidate>
+      <div class="field"><label for="enc-m">Message M <span class="hint">integer with 0 ≤ M &lt; n</span></label><input class="input mono" id="enc-m" inputmode="numeric" autocomplete="off" placeholder="65"></div>
+      <div class="fields fields--2">
+        <div class="field"><label for="enc-e">e</label><input class="input mono" id="enc-e" inputmode="numeric" autocomplete="off" placeholder="17"></div>
+        <div class="field"><label for="enc-n">n</label><input class="input mono" id="enc-n" inputmode="numeric" autocomplete="off" placeholder="3233"></div>
+      </div>
+      <div class="btn-row"><button class="btn btn--primary" type="submit" id="enc-btn">Encrypt</button></div>
+    </form>
+    <div class="alert alert--error" id="enc-error" role="alert" hidden></div>
+  </section>
+  <section class="panel" aria-labelledby="dec-title">
+    <h2 class="panel__title" id="dec-title"><span class="badge-num">3</span> Decrypt a number</h2>
+    <form id="dec-form" novalidate>
+      <div class="field"><label for="dec-c">Ciphertext C <span class="hint">integer with 0 ≤ C &lt; n</span></label><input class="input mono" id="dec-c" inputmode="numeric" autocomplete="off" placeholder="2790"></div>
+      <div class="fields fields--2">
+        <div class="field"><label for="dec-d">d</label><input class="input mono" id="dec-d" inputmode="numeric" autocomplete="off" placeholder="2753"></div>
+        <div class="field"><label for="dec-n">n</label><input class="input mono" id="dec-n" inputmode="numeric" autocomplete="off" placeholder="3233"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn--primary" type="submit" id="dec-btn">Decrypt</button>
+        <button class="btn" type="button" id="verify-btn" title="Encrypt M, decrypt the result and compare">Encrypt → decrypt → verify</button>
+      </div>
+    </form>
+    <div class="alert alert--error" id="dec-error" role="alert" hidden></div>
+  </section>
+</div>
+<section id="op-result" class="results" aria-live="polite" hidden></section>
+
+<section class="lesson" aria-labelledby="lesson-title">
+  <h2 id="lesson-title"><svg class="icon"><use href="#i-book"/></svg> Theory</h2>
+  {% include "lessons/rsa.html" %}
+</section>
+<nav class="pager" aria-label="Module navigation">
+  <a href="{{ url_for('math_module', slug='inverse') }}">← Modular inverse</a>
+  <a href="{{ url_for('crypto_module', page='diffie-hellman') }}">Diffie–Hellman →</a>
+</nav>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
+<script src="{{ url_for('static', filename='js/rsa.js') }}"></script>
+{% endblock %}

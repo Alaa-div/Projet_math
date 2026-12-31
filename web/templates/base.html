@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CryptoLab: an interactive laboratory for the mathematics behind RSA and Diffie–Hellman.">
+  <title>{% block title %}CryptoLab{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232556d9'/%3E%3Cpath d='M11 14v-2a5 5 0 0 1 10 0v2M9 14h14v10H9z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    /* Apply the saved or system theme before the page paints (avoids a flash). */
+    (function () {
+      try {
+        var saved = localStorage.getItem('cryptolab-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { /* storage unavailable: keep the default */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% include "components/_icons.html" %}
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="CryptoLab home">
+        <span class="brand__mark"><svg class="icon"><use href="#i-lock"/></svg></span>
+        <span class="brand__name">CryptoLab</span>
+      </a>
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="{{ url_for('home') }}" {% if active == 'home' %}class="is-active" aria-current="page"{% endif %}>Home</a>
+        <a href="{{ url_for('mathematics') }}" {% if active == 'mathematics' %}class="is-active" aria-current="page"{% endif %}>Mathematics</a>
+        <a href="{{ url_for('cryptography') }}" {% if active == 'cryptography' %}class="is-active" aria-current="page"{% endif %}>Cryptography</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme">
+          <svg class="icon icon--sun"><use href="#i-sun"/></svg><svg class="icon icon--moon"><use href="#i-moon"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">{% block content %}{% endblock %}</main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p><strong>CryptoLab</strong> · Mathematics and cryptography laboratory · Python, Flask, vanilla JavaScript.</p>
+      <p class="footer__notice"><svg class="icon"><use href="#i-alert"/></svg>
+        Educational only. The RSA and Diffie–Hellman implementations use small numbers and no padding: never use them to protect real data.</p>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

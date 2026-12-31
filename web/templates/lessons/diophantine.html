@@ -1,0 +1,13 @@
+<details class="acc" open><summary>Existence of solutions <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>Let g = PGCD(a, b). The equation <strong>ax + by = c</strong> has integer solutions <strong>if and only if g divides c</strong>.</p>
+<p>If there is a solution, g divides a·x + b·y = c. Conversely, if g | c, Bézout gives a·u + b·v = g, and multiplying by c/g gives a solution.</p></div></details>
+<details class="acc"><summary>Particular and general solutions <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<pre class="formula">particular solution:  x₀ = u·c/g,  y₀ = v·c/g
+general solution:     x = x₀ + k·(b/g),   y = y₀ − k·(a/g),   k ∈ Z</pre>
+<p>Proof of completeness: subtracting a·x₀ + b·y₀ = c gives a'(x − x₀) = −b'(y − y₀) with a' = a/g and b' = b/g coprime. Then a' divides b'(y − y₀), so by <strong>Gauss's theorem</strong> a' divides y − y₀: write y − y₀ = −k·a', which forces x − x₀ = k·b'.</p></div></details>
+<details class="acc"><summary>Example: 7x + 12y = 100 <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>PGCD(7, 12) = 1 divides 100. Bézout: 7×(−5) + 12×3 = 1, so (x₀, y₀) = (−500, 300), and the general solution is x = −500 + 12k, y = 300 − 7k. Requiring x, y ≥ 0 forces k = 42 and gives the only non-negative solution (4, 6): 28 + 72 = 100.</p>
+<p>By contrast 6x + 9y = 10 has no solution, since PGCD(6, 9) = 3 does not divide 10.</p></div></details>
+<details class="acc"><summary>Special cases <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<ul><li>If b = 0 the equation is a·x = c: solvable iff a | c, with x fixed and y free.</li>
+<li>If a = b = 0: every pair is a solution when c = 0, none otherwise.</li></ul></div></details>

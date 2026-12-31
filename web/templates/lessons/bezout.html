@@ -1,0 +1,13 @@
+<details class="acc" open><summary>Statement <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p><strong>Bézout's identity.</strong> For all integers a and b there exist integers x and y such that <strong>a·x + b·y = PGCD(a, b)</strong>. In particular, a and b are coprime if and only if a·x + b·y = 1 has an integer solution.</p></div></details>
+<details class="acc"><summary>The extended Euclidean algorithm <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>Run Euclid's algorithm and keep the quotients. Write the PGCD from the last useful division, then substitute the remainders one by one, moving back up the table until only a and b remain.</p>
+<pre class="formula">252 = 105×2 + 42     105 = 42×2 + 21
+21 = 105 − 2×42
+   = 105 − 2×(252 − 2×105)
+   = (−2)×252 + 5×105</pre>
+<p>So x = −2 and y = 5: indeed 252×(−2) + 105×5 = −504 + 525 = 21.</p></div></details>
+<details class="acc"><summary>The coefficients are not unique <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>If (x, y) works, so does (x + k·b/g, y − k·a/g) for every integer k, because a·(b/g) − b·(a/g) = 0. The algorithm returns one particular pair.</p></div></details>
+<details class="acc"><summary>Where it appears <svg class="icon"><use href="#i-chevron"/></svg></summary><div class="acc__body">
+<p>Bézout gives the modular inverse (RSA's private exponent d), the particular solution of ax + by = c, and the proof of Gauss's theorem.</p></div></details>

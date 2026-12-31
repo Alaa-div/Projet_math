@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}CryptoLab · Mathematics and Cryptography Laboratory{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <p class="eyebrow">Mathematics and cryptography laboratory</p>
+      <h1>Mathematics you can run.<br>Cryptography you can follow.</h1>
+      <p class="lead">CryptoLab is an interactive laboratory for the arithmetic behind RSA and Diffie–Hellman: from the PGCD and Euclid's algorithm to modular inverses and key exchange. Enter your own values, watch every step, and see each result verify itself.</p>
+      <p class="btn-row">
+        <a class="btn btn--primary btn--lg" href="{{ url_for('mathematics') }}">Mathematics Laboratory <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--lg" href="{{ url_for('cryptography') }}">Cryptography Laboratory</a>
+      </p>
+    </div>
+    <aside class="sample" aria-label="Example of a calculation">
+      <p class="sample__label">Euclid's algorithm · PGCD(252, 105)</p>
+      <table class="sample__table">
+        <tr><td>252 = 105 × 2 + <b>42</b></td></tr>
+        <tr><td>105 = 42 × 2 + <b>21</b></td></tr>
+        <tr><td>42 = 21 × 2 + <b>0</b></td></tr>
+      </table>
+      <p class="sample__result">PGCD(252, 105) = 21</p>
+      <p class="sample__note">An illustration of the kind of table the laboratory builds for any numbers you choose.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Learning objectives</h2>
+    <div class="grid-3">
+      <article class="card"><h3>Compute with your own values</h3><p>Every module accepts any integers, including very large ones, with clear validation and explicit error messages.</p></article>
+      <article class="card"><h3>Follow every step</h3><p>Divisions, back-substitutions, square-and-multiply tables and key-generation steps are shown with their formulas and explanations.</p></article>
+      <article class="card"><h3>Connect theory to cryptography</h3><p>See exactly where the PGCD, Bézout, φ(n) and the modular inverse appear inside RSA, and why Diffie–Hellman works.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2>The two laboratories</h2>
+    <div class="grid-2">
+      <article class="card card--lab">
+        <p class="tag">Part I</p>
+        <h3><a href="{{ url_for('mathematics') }}">Mathematics Laboratory</a></h3>
+        <p class="muted">Arithmetic and number theory.</p>
+        <ol class="module-list">
+          {% for m in math_modules %}<li><a href="{{ url_for('math_module', slug=m.slug) }}"><span>{{ m.number }}</span>{{ m.title }}</a></li>{% endfor %}
+        </ol>
+      </article>
+      <article class="card card--lab card--crypto">
+        <p class="tag tag--crypto">Part II</p>
+        <h3><a href="{{ url_for('cryptography') }}">Cryptography Laboratory</a></h3>
+        <p class="muted">Two protocols built from the tools of Part I.</p>
+        <ol class="module-list">
+          <li><a href="{{ url_for('crypto_module', page='rsa') }}"><span>1</span>RSA</a></li>
+          <li><a href="{{ url_for('crypto_module', page='diffie-hellman') }}"><span>2</span>Diffie–Hellman</a></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>From number theory to cryptography</h2>
+    <p class="lead">Each tool of Part I is a building block of Part II.</p>
+    <div class="map">
+      <div class="map__row">
+        <span class="node">PGCD</span><svg class="icon map__arrow"><use href="#i-arrow"/></svg>
+        <span class="node">Euclid</span><svg class="icon map__arrow"><use href="#i-arrow"/></svg>
+        <span class="node">Bézout</span><svg class="icon map__arrow"><use href="#i-arrow"/></svg>
+        <span class="node">Modular inverse</span><svg class="icon map__arrow"><use href="#i-arrow"/></svg>
+        <span class="node node--target">RSA: d = e⁻¹ mod φ(n)</span>
+      </div>
+      <div class="map__row">
+        <span class="node">Primes</span><svg class="icon map__arrow"><use href="#i-arrow"/></svg>
+        <span class="node">Euler's φ(n)</span><svg class="icon map__arrow"><use href="#i-arrow"/></svg>
+        <span class="node">Fermat → Euler's theorem</span><svg class="icon map__arrow"><use href="#i-arrow"/></svg>
+        <span class="node node--target">RSA: M<sup>e·d</sup> ≡ M (mod n)</span>
+      </div>
+      <div class="map__row">
+        <span class="node">Powers mod n</span><svg class="icon map__arrow"><use href="#i-arrow"/></svg>
+        <span class="node">Square-and-multiply</span><svg class="icon map__arrow"><use href="#i-arrow"/></svg>
+        <span class="node node--target">RSA: Mᵉ mod n</span>
+        <span class="node node--target">Diffie–Hellman: gᵃ mod p, Bᵃ mod p</span>
+      </div>
+      <div class="map__row">
+        <span class="node">Gauss</span><svg class="icon map__arrow"><use href="#i-arrow"/></svg>
+        <span class="node">Diophantine ax + by = c</span><svg class="icon map__arrow"><use href="#i-arrow"/></svg>
+        <span class="node">Application of Bézout and Gauss</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

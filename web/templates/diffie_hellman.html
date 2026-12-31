@@ -1,0 +1,86 @@
+{% extends "lab_layout.html" %}
+{% block title %}Diffie–Hellman · Cryptography · CryptoLab{% endblock %}
+{% block side %}{{ sidebar('cryptography', 'diffie-hellman') }}{% endblock %}
+{% block lab %}
+<header class="page-head">
+  <p class="crumbs"><a href="{{ url_for('cryptography') }}">Cryptography Laboratory</a> / 2</p>
+  <h1>Diffie–Hellman</h1>
+  <p class="french">Échange de clés</p>
+  <p class="lead">Alice and Bob agree on a shared secret while only exchanging public values. This is a <strong>key-exchange protocol</strong>, not an encryption algorithm.</p>
+</header>
+
+<p class="notice"><svg class="icon"><use href="#i-alert"/></svg> This is a simulation. Both private values are visible on screen for teaching; in a real exchange a and b never leave their owners.</p>
+
+<section class="panel" aria-labelledby="dh-title">
+  <h2 class="panel__title" id="dh-title">Parameters</h2>
+  <form id="dh-form" novalidate>
+    <div class="fields fields--4">
+      <div class="field"><label for="dh-p">Prime p</label><input class="input mono" id="dh-p" inputmode="numeric" autocomplete="off" placeholder="23"></div>
+      <div class="field"><label for="dh-g">Generator g</label><input class="input mono" id="dh-g" inputmode="numeric" autocomplete="off" placeholder="5"></div>
+      <div class="field"><label for="dh-a">Alice's private value a</label><input class="input mono" id="dh-a" inputmode="numeric" autocomplete="off" placeholder="6"></div>
+      <div class="field"><label for="dh-b">Bob's private value b</label><input class="input mono" id="dh-b" inputmode="numeric" autocomplete="off" placeholder="15"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn--primary" type="submit" id="dh-btn"><svg class="icon"><use href="#i-play"/></svg> Run exchange</button>
+      <button class="btn" type="button" id="suggest-btn"><svg class="icon"><use href="#i-dice"/></svg> Suggest parameters</button>
+      <button class="btn" type="button" id="example-btn">Load example</button>
+      <button class="btn" type="button" id="reset-btn"><svg class="icon"><use href="#i-reset"/></svg> Reset</button>
+      <label class="check"><input type="checkbox" id="dh-animate" checked> Animate the steps</label>
+    </div>
+  </form>
+  <div class="alert alert--error" id="dh-error" role="alert" hidden></div>
+</section>
+
+<ul class="legend" aria-label="Legend">
+  <li><span class="badge badge--public">Public</span> known to everyone</li>
+  <li><span class="badge badge--private">Private</span> never leaves its owner</li>
+  <li><span class="badge badge--exchanged">Exchanged</span> sent over the channel</li>
+  <li><span class="badge badge--shared">Shared secret</span> computed independently</li>
+</ul>
+
+<div class="dh-stage" id="dh-stage" aria-live="polite">
+  <div class="party party--alice">
+    <h3><span class="avatar">A</span> Alice</h3>
+    <div class="dh-item dh-item--private" data-step="2"><span class="dh-item__label">Private value a <span class="badge badge--private">Private</span></span><span class="dh-item__value" id="out-a">·</span></div>
+    <div class="dh-item dh-item--public" data-step="4"><span class="dh-item__label">Public value A = gᵃ mod p <span class="badge badge--public">Public</span></span><span class="dh-item__value" id="out-A">·</span></div>
+    <div class="dh-item dh-item--shared" data-step="7"><span class="dh-item__label">Shared secret S = Bᵃ mod p <span class="badge badge--shared">Shared secret</span></span><span class="dh-item__value" id="out-Sa">·</span></div>
+  </div>
+
+  <div class="channel">
+    <div class="dh-item dh-item--public" data-step="1"><span class="dh-item__label">Public parameters <span class="badge badge--public">Public</span></span>
+      <span class="dh-item__value">p = <b id="out-p">·</b>, g = <b id="out-g">·</b></span></div>
+    <div class="channel__line" data-step="6">
+      <span class="packet packet--right" id="packet-a">A = <b id="chan-A">·</b> →</span>
+      <span class="channel__label">public channel <span class="badge badge--exchanged">Exchanged</span></span>
+      <span class="packet packet--left" id="packet-b">← B = <b id="chan-B">·</b></span>
+    </div>
+    <div class="eve" id="eve" data-step="6">
+      <p><svg class="icon"><use href="#i-eye"/></svg> What an eavesdropper sees</p>
+      <p class="mono" id="eve-values">p, g, A, B</p>
+      <p class="hint">Never a or b.</p>
+    </div>
+  </div>
+
+  <div class="party party--bob">
+    <h3><span class="avatar avatar--bob">B</span> Bob</h3>
+    <div class="dh-item dh-item--private" data-step="3"><span class="dh-item__label">Private value b <span class="badge badge--private">Private</span></span><span class="dh-item__value" id="out-b">·</span></div>
+    <div class="dh-item dh-item--public" data-step="5"><span class="dh-item__label">Public value B = gᵇ mod p <span class="badge badge--public">Public</span></span><span class="dh-item__value" id="out-B">·</span></div>
+    <div class="dh-item dh-item--shared" data-step="8"><span class="dh-item__label">Shared secret S = Aᵇ mod p <span class="badge badge--shared">Shared secret</span></span><span class="dh-item__value" id="out-Sb">·</span></div>
+  </div>
+</div>
+
+<div class="verdict" id="verdict" data-step="9" hidden></div>
+<section id="dh-report" class="results" hidden></section>
+
+<section class="lesson" aria-labelledby="lesson-title">
+  <h2 id="lesson-title"><svg class="icon"><use href="#i-book"/></svg> Theory</h2>
+  {% include "lessons/diffie-hellman.html" %}
+</section>
+<nav class="pager" aria-label="Module navigation">
+  <a href="{{ url_for('crypto_module', page='rsa') }}">← RSA</a><span></span>
+</nav>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
+<script src="{{ url_for('static', filename='js/diffie_hellman.js') }}"></script>
+{% endblock %}
